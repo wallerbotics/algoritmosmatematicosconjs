@@ -1,199 +1,183 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-	<meta charset="utf-8">
-	<title>Algoritmos Matemáticos</title>
-	<link rel="stylesheet" href="css/styles.css">
-	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algoritmos matemáticos con JavaScript · Zeller, Bayes y fechas</title>
+<meta name="description" content="Congruencia de Zeller, teorema de Bayes y distancia entre fechas, explicados y calculados en vivo con JavaScript.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="css/styles.css">
 </head>
-
 <body>
 
-	<header class="header" style="padding-top: 1%;">
-		<div class="tituloeimagen" style="display: flex; flex-direction: row">
-			<img src="img/javascript.png" title="javascript" id="logoJS">
-		</div>
-	</header>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="js">JS</span>Algoritmos</a>
+    <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul id="menu">
+      <li><a href="#zeller">Zeller</a></li>
+      <li><a href="#bayes">Bayes</a></li>
+      <li><a href="#fechas">Fechas</a></li>
+      <li><a class="sister" href="https://wallerbotics.github.io/aritmeticaconjavascript/">Aritmética →</a></li>
+    </ul>
+  </div>
+</nav>
 
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="tag"><b>{ }</b> Proyecto 2021 · renovado</span>
+    <h1>Algoritmos matemáticos con <em>JavaScript</em></h1>
+    <p>Tres algoritmos para jugar: el día de la semana de cualquier fecha con la congruencia de Zeller, una calculadora del clima con el teorema de Bayes y un algoritmo propio para medir la distancia entre fechas.</p>
+    <div class="toc">
+      <a href="#zeller"><span>h</span>Congruencia de Zeller</a>
+      <a href="#bayes"><span>P</span>Teorema de Bayes</a>
+      <a href="#fechas"><span>Δ</span>Distancia entre fechas</a>
+    </div>
+  </div>
+</header>
 
-	<div class="cargando">
-		<img src="img/engranaje.gif" id="engranaje">
-	</div>
+<main>
+  <section class="topic" id="zeller">
+    <div class="wrap">
+      <div class="card">
+        <div>
+          <span class="num">01 · CONGRUENCIA DE ZELLER</span>
+          <h2>¿Qué día de la semana fue?</h2>
+          <div class="portrait"><img src="img/Zeller.jpg" alt="Retrato de Julius Christian Johannes Zeller" width="160" height="160" loading="lazy"><span><b>Christian Zeller</b><small>Sacerdote y matemático alemán, 1822–1899</small></span></div>
+          <p class="lead">Zeller ideó un algoritmo para calcular el día de la semana de cualquier fecha del calendario gregoriano usando aritmética modular.</p>
+          <div class="formula sm" data-tex="h = \left(q + \left\lfloor \frac{13(m+1)}{5} \right\rfloor + Y + \left\lfloor \frac{Y}{4} \right\rfloor - \left\lfloor \frac{Y}{100} \right\rfloor + \left\lfloor \frac{Y}{400} \right\rfloor \right) \bmod 7">h = (q + ⌊13(m+1)/5⌋ + Y + ⌊Y/4⌋ − ⌊Y/100⌋ + ⌊Y/400⌋) mod 7</div>
+          <dl class="vars">
+            <dt>h</dt><dd>día de la semana: 0 = sábado, 1 = domingo … 6 = viernes</dd>
+            <dt>q</dt><dd>día del mes</dd>
+            <dt>m</dt><dd>mes: marzo = 3 … diciembre = 12; enero y febrero cuentan como 13 y 14 del año anterior</dd>
+            <dt>Y</dt><dd>año (el anterior, si el mes es enero o febrero)</dd>
+          </dl>
+          <p class="note"><b>Corrección respecto de 2021:</b> la versión original no redondeaba <code>Y / 100</code> y numeraba los días desde el domingo. Los dos errores se compensaban casi siempre, pero fallaba en 730 fechas entre 1900 y 2099: de marzo de 1900 a febrero de 1901 y de marzo de 2000 a febrero de 2001. También leía mal las fechas en formato ISO por la zona horaria.</p>
+        </div>
+        <div class="lab" aria-live="polite">
+          <h3>Calculadora</h3>
+          <div class="field">
+            <label for="zDate">Fecha</label>
+            <input id="zDate" type="date" min="1583-01-01" max="9999-12-31">
+            <span class="hint">Calendario gregoriano, desde 1583</span>
+          </div>
+          <div class="out">
+            <div class="label">Ese día fue</div>
+            <div class="big word" id="zOut">—</div>
+            <div class="sub" id="zCheck"></div>
+          </div>
+          <dl class="steps" id="zSteps"></dl>
+          <div class="err" id="zErr"></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <section class="topic" id="bayes">
+    <div class="wrap">
+      <div class="card">
+        <div>
+          <span class="num">02 · TEOREMA DE BAYES</span>
+          <h2>De la lluvia a las nubes, y al revés</h2>
+          <div class="portrait"><img src="img/Bayes.jpg" alt="Grabado de Thomas Bayes" width="160" height="160" loading="lazy"><span><b>Thomas Bayes</b><small>Matemático y ministro inglés, 1701–1761</small></span></div>
+          <p class="lead">El teorema de Bayes vincula la probabilidad de A dado B con la probabilidad de B dado A.</p>
+          <div class="formula" data-tex="P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}">P(A|B) = P(B|A) · P(A) / P(B)</div>
+          <p>Por ejemplo, sabiendo qué tan probable es tener dolor de cabeza cuando se tiene gripe, y con algún dato más, se puede calcular qué tan probable es tener gripe cuando duele la cabeza. Es la base para razonar sobre causas a partir de los efectos que se observan.</p>
+          <p>La calculadora lo aplica al clima de los últimos 100 días: con cuántos estuvieron nublados, cuántos llovió y cuántos pasaron las dos cosas, estima cada probabilidad condicional.</p>
+        </div>
+        <div class="lab" aria-live="polite">
+          <h3>Calculadora del clima</h3>
+          <div class="field">
+            <label for="bN">De los últimos 100 días, ¿cuántos estuvieron nublados?</label>
+            <input id="bN" type="number" inputmode="numeric" min="0" max="100" value="40">
+          </div>
+          <div class="field">
+            <label for="bL">¿Cuántos días llovió?</label>
+            <input id="bL" type="number" inputmode="numeric" min="0" max="100" value="20">
+          </div>
+          <div class="field">
+            <label for="bNL">¿Cuántos días estuvo nublado y llovió?</label>
+            <input id="bNL" type="number" inputmode="numeric" min="0" max="100" value="15">
+          </div>
+          <div class="grid2">
+            <div class="out">
+              <div class="label">Nublado si llueve</div>
+              <div class="big" id="bOut1">—</div>
+              <div class="bar"><i id="bBar1" style="width:0"></i></div>
+              <div class="sub">P(nublado | lluvia)</div>
+            </div>
+            <div class="out">
+              <div class="label">Lluvia si está nublado</div>
+              <div class="big" id="bOut2">—</div>
+              <div class="bar y"><i id="bBar2" style="width:0"></i></div>
+              <div class="sub">P(lluvia | nublado)</div>
+            </div>
+          </div>
+          <dl class="steps" id="bSteps"></dl>
+          <div class="err" id="bErr"></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-	<section>
-		<h2 style="color: #064A86;"><small>¡Bienvenidos a la inteligencia artificial de cálculos algorítmicos! En este
-				programa realizado con
-				Javascript se podrá interactuar con algunos de los algoritmos más
-				conocidos
-				de la aritmética: tales como el teorema bayesiano, el principio de congruencia de Zeller e incluso un
-				algoritmo
-				propio para calcular la distancia entre fechas.</small></h2>
-		<br>
-		<div class="columna">
-			<img src="img/Zeller.jpg" class="imagen-matematico" title="Julius Christian Johannes Zeller"
-				alt="Julius Christian Johannes Zeller" height="519px" width="366px">
-			<p>Julius Christian Johannes Zeller</p>
-		</div>
-		<h3><small>
-				<b class="color">■ </b>El principio de congruencia de Zeller es un algoritmo ideado por un sacerdote
-				protestante
-				alemán
-				llamado Julius Christian Johannes Zeller para calcular el día de la semana de cualquier fecha del
-				calendario. Zeller utilizó la aritmética modular para poder llevarlo a cabo.
-			</small></h3>
-		<br>
-		<ul>
-			<li><b>h</b> es el día de la semana (0 = domingo, 1 = lunes, 2 = martes, 3 = miércoles, 4 = jueves, 5 =
-				viernes,
-				6
-				=
-				sábado).</li>
-			<li><b>q</b> es el día del mes.</li>
-			<li><b>m</b> es el mes (3=marzo, 4=abril, 13=enero, 14=febrero). Enero y febrero se
-				cuentan como los meses 13 y 14 del año anterior.</li>
-			<li><b>K</b> el año de la centuria. Se calcula como el módulo del año 100.</li>
-			<li><b>J</b> es la centuria., es el año dividido por 100.</li>
-		</ul>
-		<br>
-		<img src="img/congruenciazeller.jpg" title="Congruencia de Zeller para calendario gregoriano"
-			alt="Congruencia de Zeller para calendario gregoriano">
-		<br>
-		<br>
-		<h3><small>Congruencia de Zeller convertida para una implementación computacional más sencilla:</small></h3>
-		<br>
-		<b>"J"</b> y <b>"K"</b> se calculan utilizando el año estándar que introduce algunas modificaciones adicionales
-		como
-		tratando enero y febrero como los meses 13 y 14 del año anterior. <b>"-2J"</b> se convierte en "+ <b>5J"</b>
-		para evitar
-		números negativos y simplemente salta los días en 7, lo que todavía da como resultado el mismo día de la semana
-		y evita tomar el módulo de un número negativo que molesta a Javascript.
-		<br>
-		<br>
-		<img src="img/congruenciazeller2.jpg" width="475px"
-			title="Congruencia de Zeller implementada en computadora para calendario gregoriano"
-			alt="Congruencia de Zeller implementada en computadora para calendario gregoriano">
-		<br>
-		<br>
-		<br>
-		<div class="ingresarfecha" style="display: none;">
-			<div class="form-group form-row">
-				<label class="col-md-2 col-form-label" for="birthDate"><b>Ingrese una fecha:</b></label>
-				<input type="text" id="birthDate" class="col-md-4" placeholder="MM/DD/YYYY">
-			</div>
-			<div class="form-row form-group">
-				<button class="col-md-3 offset-md-2 btn btn-primary" id="boton1">Calcular</button>
-			</div>
-		</div>
-		<br>
-		<div class="resultado" id="res1" style="display: none;">
-		</div>
-		<br>
-		<br>
-		<div class="columna">
-			<img src="img/Bayes.jpg" class="imagen-matematico" title="Thomas Bayes" alt="Thomas Bayes" height="480px"
-				width="470px">
-			<p>Thomas Bayes</p>
-		</div>
-		<h3><small>
-				<b class="color">■ </b>El teorema de Bayes es una proposición planteada por el matemático inglés
-				Thomas Bayes que
-				expresa
-				la probabilidad condicional de un evento aleatorio A dado B en términos de la distribución de
-				probabilidad condicional del evento B dado A y la distribución de probabilidad marginal de solo A.
-			</small></h3>
-		<br>
-		<p>En términos más generales y menos matemáticos, el teorema de Bayes es de enorme relevancia puesto que
-			vincula <b>la probabilidad de A dado B con la probabilidad de B dado A</b>. Es decir, por ejemplo, que
-			sabiendo la
-			probabilidad de tener un dolor de cabeza dado que se tiene gripe, se podría saber (si se tiene algún dato
-			más), la probabilidad de tener gripe si se tiene un dolor de cabeza. Muestra este sencillo ejemplo la alta
-			ciencia en todas sus ramas, puesto que tiene vinculación íntima con la comprensión de la probabilidad de
-			aspectos causales dados los efectos observados.</p>
-		<img src="img/teoremabayes.jpg" title="Teorema Bayesiano" alt="Teorema Bayesiano" height="141px" width="600px"
-			id="teoremabayesiano">
-		<br>
-		<br>
-		<h3><small>A continuación la calculadora predictiva del clima:</small></h3>
-		<br>
-		<br>
-		<label>¿De los últimos 100 días cuantos estuvieron nublados?</label>
-		<br>
-		<input type="number" min="1" max="100" id="Nublado" onKeyDown="return false">
-		<br>
-		<br>
-		<label>En el mismo íntervalo de tiempo, ¿cuántos días llovió?</label>
-		<br>
-		<input type="number" min="1" max="100" id="Lluvia" onKeyDown="return false">
-		<label></label>
-		<br>
-		<br>
-		<label>¿De los días nublados, en cuántos llovió?</label>
-		<br>
-		<input type="number" min="1" max="100" id="NubladoYLluvia" onKeyDown="return false">
-		<br>
-		<br>
-		<input type="submit" onclick="" id="boton2">
-		<br>
-		<br>
-		<div class="resultado" id="res2" style="display: none;">
-		</div>
-		<br>
-		<br>
-		<div class="columna">
-			<img src="img/calculating-days-between-2-dates.jpg" title="Calcular el tiempo" alt="Calcular el tiempo"
-				title="Calculadora del Tiempo" id="calculadoratiempo" width="777px">
-			<p>Calculadora del Tiempo</p>
-		</div>
-		<h3><small><b class="color">■ </b>Finalmente, el algoritmo para calcular la distancia entre distintas fechas,
-				cualesquiera que estas sean. Para que Javascript nos proporcione el número de días entre las dos
-				fechas, se aplicó el siguiente procedimiento:</small></h3>
-		<br>
-		<p><b>1)</b> Primero se obtiene el valor interno en milisegundos de la fecha usando <b>la función getTime()</b>
-			de
-			JavaScript incorporada.
-			<br>
-			<br>
-			<b>2)</b> Tan pronto como ambas fechas se conviertan, continúe <b>restando la mayor de la menor</b>, que a
-			su
-			vez
-			devuelve la diferencia en
-			milisegundos.
-			<br>
-			<br>
-			<b>3)</b> Posteriormente, el resultado final se puede calcular dividiendo la diferencia (que está en
-			milisegundos) de ambas fechas por el número de milisegundos en un día: <b>(1000 * 3600 * 24)</b>.
-		</p>
-		<br>
-		<input placeholder="MM/DD/YYYY" id="fecha1">
-		<input placeholder="MM/DD/YYYY" id="fecha2">
-		<input type="submit" id="boton3">
-		<br>
-		<br>
-		<div class="resultado" id="res3" style="display: none;">
-		</div>
-		<br>
-		<br>
-		<input type="submit" value="Calcular con la fecha del algoritmo de Zeller" id="boton4">
-		<br>
-		<br>
-		<div class="resultado" id="res4" style="display: none;">
-		</div>
-		<br>
-		<br>
-	</section>
-	<br>
-	<script src="https://code.jquery.com/jquery-3.6.0.js"></script>
-	<script src="js/animaciones.js"></script>
-	<script src="js/eventos.js" type="module"></script>
-	<script>
-		if (/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream) {
-			var inputs = document.querySelectorAll('input[type="number"]');
-			for (var i = inputs.length; i--;)
-				inputs[i].setAttribute('pattern', '\\d*');
-		}
-	</script>
+  <section class="topic" id="fechas">
+    <div class="wrap">
+      <div class="card">
+        <div>
+          <span class="num">03 · DISTANCIA ENTRE FECHAS</span>
+          <h2>¿Cuántos días hay entre dos fechas?</h2>
+          <p class="lead">Un algoritmo propio en tres pasos:</p>
+          <dl class="vars">
+            <dt>1</dt><dd>Se obtiene el valor interno de cada fecha en milisegundos con <code>getTime()</code>.</dd>
+            <dt>2</dt><dd>Se resta la menor de la mayor, lo que da la diferencia en milisegundos.</dd>
+            <dt>3</dt><dd>Se divide por los milisegundos que tiene un día: <code>1000 × 3600 × 24</code>.</dd>
+          </dl>
+          <div class="formula" data-tex="\Delta_{\text{días}} = \frac{\lvert t_2 - t_1 \rvert}{1000 \cdot 3600 \cdot 24}">Δ días = |t₂ − t₁| / (1000 · 3600 · 24)</div>
+          <p>Las fechas se crean en UTC, así los cambios de horario de verano no agregan ni quitan horas.</p>
+<pre><code><span class="k">const</span> DIA = <span class="n">1000</span> * <span class="n">3600</span> * <span class="n">24</span>;
+<span class="k">const</span> dias = Math.<span class="f">abs</span>(t2 - t1) / DIA;</code></pre>
+        </div>
+        <div class="lab" aria-live="polite">
+          <h3>Calculadora</h3>
+          <div class="grid2">
+            <div class="field">
+              <label for="d1">Desde</label>
+              <input id="d1" type="date">
+            </div>
+            <div class="field">
+              <label for="d2">Hasta</label>
+              <input id="d2" type="date">
+            </div>
+          </div>
+          <div class="out">
+            <div class="label">Distancia</div>
+            <div class="big" id="dOut">—</div>
+            <div class="sub" id="dSub"></div>
+          </div>
+          <button class="btn ghost" type="button" id="dZeller">Comparar con la fecha de Zeller</button>
+          <div class="out" id="dZOut" hidden>
+            <div class="label">Desde la fecha de Zeller</div>
+            <dl class="steps" id="dZSteps"></dl>
+          </div>
+          <div class="err" id="dErr"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Algoritmos matemáticos con JavaScript · 2021, renovado en 2026 · <a href="https://github.com/wallerbotics/algoritmosmatematicosconjs">código en GitHub</a></span>
+    <a href="https://wallerbotics.github.io/aritmeticaconjavascript/">← Proyecto anterior: Aritmética</a>
+  </div>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script type="module" src="js/eventos.js"></script>
 </body>
-
 </html>

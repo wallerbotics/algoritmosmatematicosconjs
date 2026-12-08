@@ -1,108 +1,122 @@
-import { AlgoritmoDeZeller } from "./clasedezeller.js"
+import { AlgoritmoDeZeller } from './clasedezeller.js';
 
-///Algoritmo De Zeller
+const $ = (id) => document.getElementById(id);
+const DIA_MS = 1000 * 3600 * 24;
+const nf = new Intl.NumberFormat('es-AR');
 
-function congruenciaDeZeller() {
-
-    let FechaIngresada = document.getElementById("birthDate").value
-
-    const FechaInsertada = new AlgoritmoDeZeller(new Date(FechaIngresada));
-
-    if ((FechaInsertada.calculoDeZeller()) === undefined || (FechaIngresada.length < 6 || FechaIngresada.length > 10) || (FechaIngresada.indexOf('/') < -1)) {
-        alert("Debe ingresar una fecha en el campo requerido.");
-        return false
-    }
-
-    else {
-        $("#res1").slideToggle('fast');
-        $("#res1").html(`<br><h6 style="display: none; margin-top: 1%;"><b>Según el algoritmo de congruencia<br> de Zeller, ese día fue un ${FechaInsertada.calculoDeZeller()}.</b></h6>`);
-        $("h6").fadeIn(1300);
-    }
+/** "2021-03-15" → { anio, mes, dia, t } con t en UTC, o null si no es válida. */
+export function leerFecha(valor) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(valor || '');
+  if (!m) return null;
+  const [anio, mes, dia] = m.slice(1).map(Number);
+  const t = Date.UTC(anio, mes - 1, dia);
+  const d = new Date(t);
+  if (d.getUTCFullYear() !== anio || d.getUTCMonth() !== mes - 1 || d.getUTCDate() !== dia) return null;
+  return { anio, mes, dia, t };
 }
 
-///Teorema Bayesiano
-
-function teoremaBayesiano() {
-
-    const NubladoMientrasLlueve = (x, y) => ((x / y) * 100).toFixed(2);
-    const TeoremaBayesiano1 = (x, y) => (x * y);
-    const TeoremaBayesiano2 = (x, y) => (x / y).toFixed(2);
-
-    let Nublado = parseInt(document.getElementById('Nublado').value);
-    let Lluvia = parseInt(document.getElementById('Lluvia').value);
-    let NubladoyLluvia = parseInt(document.getElementById("NubladoYLluvia").value);
-
-    if ((NubladoyLluvia > Nublado) || (NubladoyLluvia > Lluvia)) {
-        alert("Debe ingresar un número válido.");
-        return false
-    }
-
-    else if ((Number.isNaN(Nublado) == true) || (Number.isNaN(Lluvia) == true)) {
-        alert("Debe ingresar números en los campos.");
-        return false
-    }
-
-    else {
-        const ResultadoBayesiano1 = NubladoMientrasLlueve(NubladoyLluvia, Lluvia);
-        const ResultadoBayesiano2 = TeoremaBayesiano2(TeoremaBayesiano1(NubladoMientrasLlueve(NubladoyLluvia, Lluvia), Lluvia), Nublado);
-        $("#res2").slideToggle('fast');
-        $("#res2").html(`<br><h6 style="display: none; margin-top: 1%;"><b>Según el Teorema de Naive-Bayes, las probabilidades de que esté nublado dado a que está lloviendo 
-            y de que llueva dado a que está nublado serían de ${ResultadoBayesiano1}"% y ${ResultadoBayesiano2}% respectivamente".</b></h6>`);
-        $("h6").fadeIn(1300);
-    }
+function pasosHTML(el, filas) {
+  el.replaceChildren(...filas.flatMap(([k, v]) => {
+    const dt = document.createElement('dt'); dt.textContent = k;
+    const dd = document.createElement('dd'); dd.textContent = v;
+    return [dt, dd];
+  }));
 }
 
-/// Algoritmo de distancia entre fechas
-
-function algoritmoDistanciaFechas(paramOpcion) {
-
-    const calculo = ((x, y) => (y - x) / (1000 * 3600 * 24));
-
-    var fecha1 = new Date(document.getElementById('fecha1').value);
-    var fecha2 = new Date(document.getElementById('fecha2').value);
-
-    const TotalidadDeLasFechas = [fecha1, fecha2];
-
-    if (paramOpcion == 1) {
-
-        const Resultado = calculo(TotalidadDeLasFechas[0], TotalidadDeLasFechas[1]);
-
-        if (Number.isNaN(Resultado) == true) {
-            alert("Debe ingresar fechas en los campos requeridos.")
-            return
-        }
-
-        else {
-            $("#res3").slideToggle("fast");
-            $("#res3").html(`<br><h6 style="display: none; margin-top: 1%;"><b>El número total de días entre las fechas es de ${Math.abs(Resultado)}.</b></h6>`);
-            $("h6").fadeIn(1300);
-        }
-
-    }
-
-    else if (paramOpcion == 2) {
-
-        var fecha3 = new Date(document.getElementById("birthDate").value)
-
-        TotalidadDeLasFechas.push(fecha3)
-
-        const Resultado1 = calculo(TotalidadDeLasFechas[0], TotalidadDeLasFechas[2]);
-        const Resultado2 = calculo(TotalidadDeLasFechas[1], TotalidadDeLasFechas[2]);
-
-        if (Number.isNaN(Resultado1) == true || Number.isNaN(Resultado2)) {
-            alert("Debe ingresar fechas en los campos requeridos.")
-            return
-        }
-
-        else {
-            $("#res4").slideToggle("fast");
-            $("#res4").html(`<br><h6 style="display: none; margin-top: 1%;"><b>La diferencia de días entre la fecha 
-            del algoritmo de Zeller y las anteriores es de ${Math.abs(Resultado1)} y ${Math.abs(Resultado2)} respectivamente.</b></h6>`);
-            $("h6").fadeIn(1300);
-        }
-
-    }
-
+/* ---------- Zeller ---------- */
+export function congruenciaDeZeller() {
+  const f = leerFecha($('zDate').value);
+  if (!f || f.anio < 1583) {
+    $('zErr').textContent = f ? 'El calendario gregoriano empieza en 1583.' : 'Elegí una fecha.';
+    $('zOut').textContent = '—'; $('zCheck').textContent = ''; $('zSteps').replaceChildren();
+    return null;
+  }
+  $('zErr').textContent = '';
+  const z = new AlgoritmoDeZeller(f.anio, f.mes, f.dia);
+  const p = z.pasos();
+  const dia = z.diaDeLaSemana();
+  $('zOut').textContent = dia[0].toUpperCase() + dia.slice(1);
+  const real = new Date(f.t).toLocaleDateString('es-AR', { weekday: 'long', timeZone: 'UTC' });
+  $('zCheck').textContent = real === dia ? '✓ Coincide con el calendario de JavaScript' : `✗ El calendario dice ${real}`;
+  pasosHTML($('zSteps'), [
+    ['q, m, Y', `${p.q}, ${p.m}, ${p.Y}`],
+    ['⌊13(m+1)/5⌋', p.t1],
+    ['⌊Y/4⌋ ⌊Y/100⌋ ⌊Y/400⌋', `${p.t2}  ${p.t3}  ${p.t4}`],
+    ['suma', nf.format(p.suma)],
+    ['h = suma mod 7', `${p.h} → ${dia}`],
+  ]);
+  return f;
 }
 
-export { congruenciaDeZeller, teoremaBayesiano, algoritmoDistanciaFechas }
+/* ---------- Bayes ---------- */
+export function teoremaBayesiano() {
+  const leer = (id) => { const v = $(id).value.trim(); const n = Number(v); return v === '' || !Number.isInteger(n) ? NaN : n; };
+  const N = leer('bN'), L = leer('bL'), NL = leer('bNL');
+  let err = '';
+  if ([N, L, NL].some(Number.isNaN)) err = 'Completá los tres campos con números enteros.';
+  else if ([N, L, NL].some((x) => x < 0 || x > 100)) err = 'Cada valor tiene que estar entre 0 y 100.';
+  else if (N === 0 || L === 0) err = 'Hace falta al menos un día nublado y uno de lluvia.';
+  else if (NL > Math.min(N, L)) err = 'Los días nublados con lluvia no pueden superar ni a los nublados ni a los de lluvia.';
+  else if (N + L - NL > 100) err = `Eso suma ${N + L - NL} días distintos, más de 100.`;
+  $('bErr').textContent = err;
+  ['bN', 'bL', 'bNL'].forEach((id) => err ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid'));
+  if (err) {
+    $('bOut1').textContent = $('bOut2').textContent = '—';
+    $('bBar1').style.width = $('bBar2').style.width = '0';
+    $('bSteps').replaceChildren();
+    return;
+  }
+  const pN = N / 100, pL = L / 100, pNdadoL = NL / L;
+  const pLdadoN = (pNdadoL * pL) / pN; // Bayes
+  const pct = (x) => `${(x * 100).toFixed(1).replace('.', ',')} %`;
+  $('bOut1').textContent = pct(pNdadoL);
+  $('bOut2').textContent = pct(pLdadoN);
+  $('bBar1').style.width = `${pNdadoL * 100}%`;
+  $('bBar2').style.width = `${pLdadoN * 100}%`;
+  pasosHTML($('bSteps'), [
+    ['P(nublado)', `${N}/100 = ${pN.toFixed(2)}`],
+    ['P(lluvia)', `${L}/100 = ${pL.toFixed(2)}`],
+    ['P(N | L)', `${NL}/${L} = ${pNdadoL.toFixed(3)}`],
+    ['P(L | N)', `${pNdadoL.toFixed(3)} × ${pL.toFixed(2)} / ${pN.toFixed(2)} = ${pLdadoN.toFixed(3)}`],
+  ]);
+}
+
+/* ---------- Distancia entre fechas ---------- */
+function describir(dias) {
+  const semanas = Math.floor(dias / 7), resto = dias % 7;
+  const anios = dias / 365.2425;
+  return `${nf.format(semanas)} semana${semanas === 1 ? '' : 's'} y ${resto} día${resto === 1 ? '' : 's'} · ≈ ${anios.toFixed(2).replace('.', ',')} años`;
+}
+
+export function algoritmoDistanciaFechas() {
+  const a = leerFecha($('d1').value), b = leerFecha($('d2').value);
+  if (!a || !b) {
+    $('dErr').textContent = 'Elegí las dos fechas.';
+    $('dOut').textContent = '—'; $('dSub').textContent = '';
+    return null;
+  }
+  $('dErr').textContent = '';
+  const dias = Math.round(Math.abs(b.t - a.t) / DIA_MS);
+  $('dOut').textContent = `${nf.format(dias)} día${dias === 1 ? '' : 's'}`;
+  $('dSub').textContent = describir(dias);
+  return { a, b };
+}
+
+export function distanciaConZeller() {
+  const fechas = algoritmoDistanciaFechas();
+  const z = leerFecha($('zDate').value);
+  const box = $('dZOut');
+  if (!fechas || !z) {
+    $('dErr').textContent = !z ? 'Primero elegí una fecha en la calculadora de Zeller.' : $('dErr').textContent;
+    box.hidden = true;
+    return;
+  }
+  const d = (x) => nf.format(Math.round(Math.abs(x.t - z.t) / DIA_MS));
+  const etiqueta = (x) => new Date(x.t).toLocaleDateString('es-AR', { timeZone: 'UTC' });
+  pasosHTML($('dZSteps'), [
+    ['Zeller', etiqueta(z)],
+    [`→ ${etiqueta(fechas.a)}`, `${d(fechas.a)} días`],
+    [`→ ${etiqueta(fechas.b)}`, `${d(fechas.b)} días`],
+  ]);
+  box.hidden = false;
+}

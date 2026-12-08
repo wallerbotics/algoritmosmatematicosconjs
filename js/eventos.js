@@ -1,50 +1,41 @@
-import { congruenciaDeZeller, teoremaBayesiano, algoritmoDistanciaFechas } from "./funciones.js"
+import { congruenciaDeZeller, teoremaBayesiano, algoritmoDistanciaFechas, distanciaConZeller } from './funciones.js';
 
-///Algoritmo De Zeller
+const $ = (id) => document.getElementById(id);
+const iso = (d) => d.toISOString().slice(0, 10);
+const hoy = new Date();
+const hoyUTC = new Date(Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()));
 
-$("#boton1").click(function () {
-    congruenciaDeZeller()
-});
+// Valores de ejemplo para que todo muestre un resultado al abrir la página.
+$('zDate').value = '1969-07-20';
+$('d1').value = `${hoy.getFullYear()}-01-01`;
+$('d2').value = iso(hoyUTC);
 
-let input1 = document.getElementById("birthDate");
+$('zDate').addEventListener('input', () => { congruenciaDeZeller(); if (!$('dZOut').hidden) distanciaConZeller(); });
+['bN', 'bL', 'bNL'].forEach((id) => $(id).addEventListener('input', teoremaBayesiano));
+['d1', 'd2'].forEach((id) => $(id).addEventListener('input', () => {
+  algoritmoDistanciaFechas();
+  if (!$('dZOut').hidden) distanciaConZeller();
+}));
+$('dZeller').addEventListener('click', distanciaConZeller);
 
-input1.addEventListener("keydown", ({ key }) => {
-    if (key === "Enter") {
-        congruenciaDeZeller();
-    }
-})
+congruenciaDeZeller();
+teoremaBayesiano();
+algoritmoDistanciaFechas();
 
-///Teorema Bayesiano
+/* Fórmulas con KaTeX */
+function renderTeX() {
+  if (!window.katex) return;
+  document.querySelectorAll('[data-tex]').forEach((el) => {
+    window.katex.render(el.dataset.tex, el, { displayMode: true, throwOnError: false });
+  });
+}
+window.katex ? renderTeX() : window.addEventListener('load', renderTeX);
 
-$("#boton2").click(function () {
-    teoremaBayesiano();
-});
-
-let NubladoyLluvia = document.getElementById("NubladoYLluvia")
-
-NubladoyLluvia.addEventListener("keydown", ({ key }) => {
-    if (key === "Enter") {
-        teoremaBayesiano();
-    }
-})
-
-/// Algoritmo de distancia entre fechas
-
-$("#boton3").click(function () {
-    algoritmoDistanciaFechas(1);
-});
-
-let fecha2 = document.getElementById("fecha2");
-
-fecha2.addEventListener("keydown", ({ key }) => {
-    if (key === "Enter") {
-        algoritmoDistanciaFechas(1)
-    }
-})
-
-/// Algoritmo de distancia entre fechas + Algoritmo de Zeller
-
-$("#boton4").click(function () {
-    algoritmoDistanciaFechas(2)
-});
-
+/* Menú hamburguesa */
+const nav = document.querySelector('nav');
+const b = nav.querySelector('.burger');
+const set = (o) => { nav.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú'); };
+b.addEventListener('click', () => set(!nav.classList.contains('open')));
+nav.querySelectorAll('#menu a').forEach((a) => a.addEventListener('click', () => set(false)));
+document.addEventListener('keydown', (e) => e.key === 'Escape' && set(false));
+document.addEventListener('click', (e) => !nav.contains(e.target) && set(false));

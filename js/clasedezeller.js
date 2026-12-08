@@ -1,40 +1,27 @@
+// Congruencia de Zeller para el calendario gregoriano.
+// h: 0 = sábado, 1 = domingo, …, 6 = viernes.
+export const DIAS = ['sábado', 'domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes'];
+
 export class AlgoritmoDeZeller {
-    constructor(FechaIngresada) {
-        this.Month = FechaIngresada.getMonth();
-        this.Date = FechaIngresada.getDate();
-        this.Year = FechaIngresada.getFullYear();
+  /** @param {number} anio @param {number} mes 1–12 @param {number} dia */
+  constructor(anio, mes, dia) {
+    this.q = dia;
+    this.m = mes < 3 ? mes + 12 : mes;
+    this.Y = mes < 3 ? anio - 1 : anio;
+  }
 
-        if (this.Month < 2) {
-            this.Year--;
-            this.Month = this.Month + 13;
-        } else {
-            this.Month++;
-        }
-    }
+  pasos() {
+    const { q, m, Y } = this;
+    const t1 = Math.floor((13 * (m + 1)) / 5);
+    const t2 = Math.floor(Y / 4);
+    const t3 = Math.floor(Y / 100);
+    const t4 = Math.floor(Y / 400);
+    const suma = q + t1 + Y + t2 - t3 + t4;
+    const h = ((suma % 7) + 7) % 7;
+    return { q, m, Y, t1, t2, t3, t4, suma, h };
+  }
 
-    calculoDeZeller() {
-        this.MonthAdjustment = Math.floor(((13 * (this.Month + 1)) / 5));
-        this.YearAdjustment = Math.floor(this.Year / 4);
-        this.CenturyAdjustment = (this.Year / 100);
-        this.FourCenturiesFactor = Math.floor(this.Year / 400);
-        this.ZellerNumber = Math.floor(this.Date + this.MonthAdjustment + this.Year + this.YearAdjustment - this.CenturyAdjustment + this.FourCenturiesFactor);
-        this.DayOfTheWeek = this.ZellerNumber % 7;
-
-        switch (this.DayOfTheWeek) {
-            case 0:
-                return 'domingo';
-            case 1:
-                return 'lunes';
-            case 2:
-                return 'martes';
-            case 3:
-                return 'miércoles';
-            case 4:
-                return 'jueves';
-            case 5:
-                return 'viernes';
-            case 6:
-                return 'sábado';
-        }
-    }
+  diaDeLaSemana() {
+    return DIAS[this.pasos().h];
+  }
 }
