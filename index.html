@@ -1,52 +1,56 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.dataset.theme=localStorage.getItem("mathjs-theme")||"dark"</script>
 <meta name="theme-color" content="#0e1218">
-<title>Algoritmos matemáticos con JavaScript · Zeller, Bayes y fechas</title>
-<meta name="description" content="Congruencia de Zeller, teorema de Bayes y distancia entre fechas, explicados y calculados en vivo con JavaScript.">
+<title>Math algorithms with JavaScript · Zeller, Bayes and dates</title>
+<meta name="description" content="Zeller's congruence, Bayes' theorem and the distance between two dates, explained and calculated live with JavaScript.">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="es_AR">
-<meta property="og:title" content="Algoritmos matemáticos con JavaScript · Zeller, Bayes y fechas">
-<meta property="og:description" content="Congruencia de Zeller, teorema de Bayes y distancia entre fechas, explicados y calculados en vivo con JavaScript.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_AR">
+<meta property="og:title" content="Math algorithms with JavaScript · Zeller, Bayes and dates">
+<meta property="og:description" content="Zeller's congruence, Bayes' theorem and the distance between two dates, explained and calculated live with JavaScript.">
 <meta property="og:url" content="https://wallerbotics.github.io/algoritmosmatematicosconjs/">
 <meta property="og:image" content="https://wallerbotics.github.io/algoritmosmatematicosconjs/img/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://wallerbotics.github.io/algoritmosmatematicosconjs/">
+<link rel="alternate" hreflang="es" href="https://wallerbotics.github.io/algoritmosmatematicosconjs/es/">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-<link rel="stylesheet" href="css/styles.css?v=2026-12-09">
+<link rel="stylesheet" href="css/styles.css?v=2026-12-10">
 </head>
 <body>
 
 <nav>
   <div class="wrap">
     <a class="brand" href="#top"><span class="js">JS</span>Algoritmos</a>
-    <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <ul id="menu">
       <li><a href="#zeller">Zeller</a></li>
       <li><a href="#bayes">Bayes</a></li>
-      <li><a href="#fechas">Fechas</a></li>
-      <li><a class="sister" href="https://wallerbotics.github.io/aritmeticaconjavascript/">Aritmética →</a></li>
+      <li><a href="#fechas">Dates</a></li>
+      <li><a class="sister" href="https://wallerbotics.github.io/aritmeticaconjavascript/">Arithmetic →</a></li>
     </ul>
-    <button class="theme" id="theme" type="button" aria-label="Cambiar a modo claro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button>
+    <a class="langsw" href="es/" hreflang="es" lang="es" aria-label="Leer en español">ES</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch to light mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button>
   </div>
 </nav>
 
 <header class="hero" id="top">
   <div class="wrap">
-    <span class="tag"><b>{ }</b> Proyecto 2021 · renovado</span>
-    <h1>Algoritmos matemáticos con <em>JavaScript</em></h1>
-    <p>Tres algoritmos para jugar: el día de la semana de cualquier fecha con la congruencia de Zeller, una calculadora del clima con el teorema de Bayes y un algoritmo propio para medir la distancia entre fechas.</p>
+    <span class="tag"><b>{ }</b> 2021 project · renewed</span>
+    <h1>Math algorithms with <em>JavaScript</em></h1>
+    <p>Three algorithms to play with: the day of the week for any date with Zeller's congruence, a weather calculator built on Bayes' theorem and an algorithm of my own to measure the distance between two dates.</p>
     <div class="toc">
-      <a href="#zeller"><span>h</span>Congruencia de Zeller</a>
-      <a href="#bayes"><span>P</span>Teorema de Bayes</a>
-      <a href="#fechas"><span>Δ</span>Distancia entre fechas</a>
+      <a href="#zeller"><span>h</span>Zeller's congruence</a>
+      <a href="#bayes"><span>P</span>Bayes' theorem</a>
+      <a href="#fechas"><span>Δ</span>Distance between dates</a>
     </div>
   </div>
 </header>
@@ -56,27 +60,27 @@
     <div class="wrap">
       <div class="card">
         <div>
-          <span class="num">01 · CONGRUENCIA DE ZELLER</span>
-          <h2>¿Qué día de la semana fue?</h2>
-          <div class="portrait"><img src="img/Zeller.jpg" alt="Retrato de Julius Christian Johannes Zeller" width="160" height="160" loading="lazy"><span><b>Christian Zeller</b><small>Sacerdote y matemático alemán, 1822–1899</small></span></div>
-          <p class="lead">Zeller ideó un algoritmo para calcular el día de la semana de cualquier fecha del calendario gregoriano usando aritmética modular.</p>
+          <span class="num">01 · ZELLER'S CONGRUENCE</span>
+          <h2>What day of the week was it?</h2>
+          <div class="portrait"><img src="img/Zeller.jpg" alt="Portrait of Julius Christian Johannes Zeller" width="160" height="160" loading="lazy"><span><b>Christian Zeller</b><small>German priest and mathematician, 1822–1899</small></span></div>
+          <p class="lead">Zeller devised an algorithm that finds the day of the week for any date in the Gregorian calendar using modular arithmetic.</p>
           <div class="formula sm" data-tex="h = \left(q + \left\lfloor \frac{13(m+1)}{5} \right\rfloor + Y + \left\lfloor \frac{Y}{4} \right\rfloor - \left\lfloor \frac{Y}{100} \right\rfloor + \left\lfloor \frac{Y}{400} \right\rfloor \right) \bmod 7">h = (q + ⌊13(m+1)/5⌋ + Y + ⌊Y/4⌋ − ⌊Y/100⌋ + ⌊Y/400⌋) mod 7</div>
           <dl class="vars">
-            <dt>h</dt><dd>día de la semana: 0 = sábado, 1 = domingo … 6 = viernes</dd>
-            <dt>q</dt><dd>día del mes</dd>
-            <dt>m</dt><dd>mes: marzo = 3 … diciembre = 12; enero y febrero cuentan como 13 y 14 del año anterior</dd>
-            <dt>Y</dt><dd>año (el anterior, si el mes es enero o febrero)</dd>
+            <dt>h</dt><dd>day of the week: 0 = Saturday, 1 = Sunday … 6 = Friday</dd>
+            <dt>q</dt><dd>day of the month</dd>
+            <dt>m</dt><dd>month: March = 3 … December = 12; January and February count as 13 and 14 of the previous year</dd>
+            <dt>Y</dt><dd>year (the previous one if the month is January or February)</dd>
           </dl>
         </div>
         <div class="lab" aria-live="polite">
-          <h3>Calculadora</h3>
+          <h3>Calculator</h3>
           <div class="field">
-            <label for="zDate">Fecha</label>
+            <label for="zDate">Date</label>
             <input id="zDate" type="date" min="1583-01-01" max="9999-12-31">
-            <span class="hint">Calendario gregoriano, desde 1583</span>
+            <span class="hint">Gregorian calendar, from 1583</span>
           </div>
           <div class="out">
-            <div class="label">Ese día fue</div>
+            <div class="label">That day was a</div>
             <div class="big word" id="zOut">—</div>
             <div class="sub" id="zCheck"></div>
           </div>
@@ -91,40 +95,40 @@
     <div class="wrap">
       <div class="card">
         <div>
-          <span class="num">02 · TEOREMA DE BAYES</span>
-          <h2>De la lluvia a las nubes, y al revés</h2>
-          <div class="portrait"><img src="img/Bayes.jpg" alt="Grabado de Thomas Bayes" width="160" height="160" loading="lazy"><span><b>Thomas Bayes</b><small>Matemático y ministro inglés, 1701–1761</small></span></div>
-          <p class="lead">El teorema de Bayes vincula la probabilidad de A dado B con la probabilidad de B dado A.</p>
+          <span class="num">02 · BAYES' THEOREM</span>
+          <h2>From rain to clouds, and back</h2>
+          <div class="portrait"><img src="img/Bayes.jpg" alt="Engraving of Thomas Bayes" width="160" height="160" loading="lazy"><span><b>Thomas Bayes</b><small>English mathematician and minister, 1701–1761</small></span></div>
+          <p class="lead">Bayes' theorem links the probability of A given B to the probability of B given A.</p>
           <div class="formula" data-tex="P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}">P(A|B) = P(B|A) · P(A) / P(B)</div>
-          <p>Por ejemplo, sabiendo qué tan probable es tener dolor de cabeza cuando se tiene gripe, y con algún dato más, se puede calcular qué tan probable es tener gripe cuando duele la cabeza. Es la base para razonar sobre causas a partir de los efectos que se observan.</p>
-          <p>La calculadora lo aplica al clima de los últimos 100 días: con cuántos estuvieron nublados, cuántos llovió y cuántos pasaron las dos cosas, estima cada probabilidad condicional.</p>
+          <p>For example, if you know how likely a headache is when you have the flu, plus a little more data, you can work out how likely the flu is when you have a headache. It's the basis for reasoning about causes from the effects you observe.</p>
+          <p>The calculator applies it to the weather over the last 100 days: from how many were cloudy, how many were rainy and how many were both, it estimates each conditional probability.</p>
         </div>
         <div class="lab" aria-live="polite">
-          <h3>Calculadora del clima</h3>
+          <h3>Weather calculator</h3>
           <div class="field">
-            <label for="bN">De los últimos 100 días, ¿cuántos estuvieron nublados?</label>
+            <label for="bN">Of the last 100 days, how many were cloudy?</label>
             <input id="bN" type="number" inputmode="numeric" min="0" max="100" value="40">
           </div>
           <div class="field">
-            <label for="bL">¿Cuántos días llovió?</label>
+            <label for="bL">How many days did it rain?</label>
             <input id="bL" type="number" inputmode="numeric" min="0" max="100" value="20">
           </div>
           <div class="field">
-            <label for="bNL">¿Cuántos días estuvo nublado y llovió?</label>
+            <label for="bNL">How many days were cloudy and rainy?</label>
             <input id="bNL" type="number" inputmode="numeric" min="0" max="100" value="15">
           </div>
           <div class="grid2">
             <div class="out">
-              <div class="label">Nublado si llueve</div>
+              <div class="label">Cloudy if it rains</div>
               <div class="big" id="bOut1">—</div>
               <div class="bar"><i id="bBar1" style="width:0"></i></div>
-              <div class="sub">P(nublado | lluvia)</div>
+              <div class="sub">P(cloudy | rain)</div>
             </div>
             <div class="out">
-              <div class="label">Lluvia si está nublado</div>
+              <div class="label">Rain if it's cloudy</div>
               <div class="big" id="bOut2">—</div>
               <div class="bar y"><i id="bBar2" style="width:0"></i></div>
-              <div class="sub">P(lluvia | nublado)</div>
+              <div class="sub">P(rain | cloudy)</div>
             </div>
           </div>
           <dl class="steps" id="bSteps"></dl>
@@ -138,39 +142,39 @@
     <div class="wrap">
       <div class="card">
         <div>
-          <span class="num">03 · DISTANCIA ENTRE FECHAS</span>
-          <h2>¿Cuántos días hay entre dos fechas?</h2>
-          <p class="lead">Un algoritmo propio en tres pasos:</p>
+          <span class="num">03 · DISTANCE BETWEEN DATES</span>
+          <h2>How many days are there between two dates?</h2>
+          <p class="lead">An algorithm of my own, in three steps:</p>
           <dl class="vars">
-            <dt>1</dt><dd>Se obtiene el valor interno de cada fecha en milisegundos con <code>getTime()</code>.</dd>
-            <dt>2</dt><dd>Se resta la menor de la mayor, lo que da la diferencia en milisegundos.</dd>
-            <dt>3</dt><dd>Se divide por los milisegundos que tiene un día: <code>1000 × 3600 × 24</code>.</dd>
+            <dt>1</dt><dd>Get each date's internal value in milliseconds with <code>getTime()</code>.</dd>
+            <dt>2</dt><dd>Subtract the earlier one from the later one, which gives the difference in milliseconds.</dd>
+            <dt>3</dt><dd>Divide by the number of milliseconds in a day: <code>1000 × 3600 × 24</code>.</dd>
           </dl>
-          <div class="formula" data-tex="\Delta_{\text{días}} = \frac{\lvert t_2 - t_1 \rvert}{1000 \cdot 3600 \cdot 24}">Δ días = |t₂ − t₁| / (1000 · 3600 · 24)</div>
-          <p>Las fechas se crean en UTC, así los cambios de horario de verano no agregan ni quitan horas.</p>
-<pre><code><span class="k">const</span> DIA = <span class="n">1000</span> * <span class="n">3600</span> * <span class="n">24</span>;
-<span class="k">const</span> dias = Math.<span class="f">abs</span>(t2 - t1) / DIA;</code></pre>
+          <div class="formula" data-tex="\Delta_{\text{days}} = \frac{\lvert t_2 - t_1 \rvert}{1000 \cdot 3600 \cdot 24}">Δ days = |t₂ − t₁| / (1000 · 3600 · 24)</div>
+          <p>Dates are created in UTC, so daylight saving changes don't add or remove hours.</p>
+<pre><code><span class="k">const</span> DAY = <span class="n">1000</span> * <span class="n">3600</span> * <span class="n">24</span>;
+<span class="k">const</span> days = Math.<span class="f">abs</span>(t2 - t1) / DAY;</code></pre>
         </div>
         <div class="lab" aria-live="polite">
-          <h3>Calculadora</h3>
+          <h3>Calculator</h3>
           <div class="grid2">
             <div class="field">
-              <label for="d1">Desde</label>
+              <label for="d1">From</label>
               <input id="d1" type="date">
             </div>
             <div class="field">
-              <label for="d2">Hasta</label>
+              <label for="d2">To</label>
               <input id="d2" type="date">
             </div>
           </div>
           <div class="out">
-            <div class="label">Distancia</div>
+            <div class="label">Distance</div>
             <div class="big" id="dOut">—</div>
             <div class="sub" id="dSub"></div>
           </div>
-          <button class="btn ghost" type="button" id="dZeller">Comparar con la fecha de Zeller</button>
+          <button class="btn ghost" type="button" id="dZeller">Compare with the Zeller date</button>
           <div class="out" id="dZOut" hidden>
-            <div class="label">Desde la fecha de Zeller</div>
+            <div class="label">From the Zeller date</div>
             <dl class="steps" id="dZSteps"></dl>
           </div>
           <div class="err" id="dErr"></div>
@@ -182,19 +186,19 @@
 
 <footer>
   <div class="wrap">
-    <span>Algoritmos matemáticos con JavaScript · 2021, renovado en 2026 · <a href="https://github.com/wallerbotics/algoritmosmatematicosconjs">código en GitHub</a></span>
-    <a href="https://wallerbotics.github.io/aritmeticaconjavascript/">← Proyecto anterior: Aritmética</a>
+    <span>Math algorithms with JavaScript · 2021, renewed in 2026 · <a href="https://github.com/wallerbotics/algoritmosmatematicosconjs">code on GitHub</a></span>
+    <a href="https://wallerbotics.github.io/aritmeticaconjavascript/">← Previous project: Arithmetic</a>
   </div>
 </footer>
 
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-<script type="module" src="js/eventos.js"></script>
+<script type="module" src="js/eventos.js?v=2"></script>
 <script>
 (function () {
   var b = document.getElementById('theme'), root = document.documentElement, meta = document.querySelector('meta[name=theme-color]');
   function paint() {
     var dark = root.dataset.theme === 'dark';
-    b.setAttribute('aria-label', dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+    b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
     meta.setAttribute('content', dark ? '#0e1218' : '#f6f5f0');
   }
   b.addEventListener('click', function () {

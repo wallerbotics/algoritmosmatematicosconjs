@@ -1,3 +1,4 @@
+import { T } from './i18n.js';
 import { congruenciaDeZeller, teoremaBayesiano, algoritmoDistanciaFechas, distanciaConZeller } from './funciones.js';
 
 const $ = (id) => document.getElementById(id);
@@ -34,7 +35,7 @@ window.katex ? renderTeX() : window.addEventListener('load', renderTeX);
 /* Menú hamburguesa */
 const nav = document.querySelector('nav');
 const b = nav.querySelector('.burger');
-const set = (o) => { nav.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú'); };
+const set = (o) => { nav.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? T.menuClose : T.menuOpen); };
 b.addEventListener('click', () => set(!nav.classList.contains('open')));
 nav.querySelectorAll('#menu a').forEach((a) => a.addEventListener('click', () => set(false)));
 document.addEventListener('keydown', (e) => e.key === 'Escape' && set(false));

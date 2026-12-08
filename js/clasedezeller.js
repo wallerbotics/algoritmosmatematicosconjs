@@ -1,6 +1,8 @@
 // Congruencia de Zeller para el calendario gregoriano.
 // h: 0 = sábado, 1 = domingo, …, 6 = viernes.
-export const DIAS = ['sábado', 'domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes'];
+import { T } from './i18n.js';
+
+export const DIAS = T.days;
 
 export class AlgoritmoDeZeller {
   /** @param {number} anio @param {number} mes 1–12 @param {number} dia */
